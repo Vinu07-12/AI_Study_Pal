@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Study Pal</title>
+    <h3 id="countdown"></h3>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+.loader {
+  display: none;
+  border: 5px solid #f3f3f3;
+  border-top: 5px solid #3498db;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  animation: spin 1s linear infinite;
+  margin: 10px auto;
+}
+
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
+</style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 AI Study Pal</h1>
+
+        <form method="POST">
+            <textarea name="user_input" placeholder="Enter topic or notes here..." required></textarea>
+
+            <select name="task">
+                <option value="plan">Generate Study Plan</option>
+                <option value="summarize">Summarize Notes</option>
+                <option value="quiz">Generate Quiz</option>
+            </select>
+
+            <button type="submit" onclick="showLoader()">Generate</button>
+
+            <button type="submit">Generate</button>
+
+            <button type="submit" name="download" value="true">
+                 Download as PDF
+             </button>
+
+             <div class="loader" id="loading"></div>
+        </form>
+
+        <div id="loader" style="display:none; margin-top:20px;">
+    ⏳ Generating your study plan...
+</div>
+
+<script>
+function showLoader() {
+    document.getElementById("loader").style.display = "block";
+}
+</script>
+
+        {% if response %}
+        <div class="output">
+            <h2>Result:</h2>
+            <p>{{ response }}</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <label>Exam Date:</label>
+<input type="date" id="examDate" onchange="calculateCountdown()">
+
+<p id="countdown"></p>
+
+<script>
+function calculateCountdown() {
+    const examDate = new Date(document.getElementById("examDate").value);
+    const today = new Date();
+    const diff = Math.ceil((examDate - today) / (1000 * 60 * 60 * 24));
+    document.getElementById("countdown").innerText =
+        "Days left until exam: " + diff;
+}
+</script>
+
+<script>
+document.querySelector("form").addEventListener("submit", function() {
+    document.getElementById("loading").style.display = "block";
+});
+</script>
+
+<script>
+var examDate = new Date("March 30, 2026 00:00:00").getTime();
+
+var x = setInterval(function() {
+  var now = new Date().getTime();
+  var distance = examDate - now;
+
+  var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+
+  document.getElementById("countdown").innerHTML =
+    "Exam in " + days + " days";
+
+}, 1000);
+</script>
+
+</body>
+</html>
